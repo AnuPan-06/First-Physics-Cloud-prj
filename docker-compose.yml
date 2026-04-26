@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  # 1. กล่องแอป Flask ของเรา
+  flask-app:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app  # แก้โค้ดแล้วเปลี่ยนทันทีไม่ต้อง Build ใหม่
+    environment:
+      - DB_URL=mysql://admin:Anuwatpan0606@my-first-db.c9ykko2kavoe.ap-southeast-2.rds.amazonaws.com:3306/my-first-db
+
+  # 2. กล่อง Adminer (ตัวช่วยดูฐานข้อมูลแบบ GUI ผ่านหน้าเว็บ)
+  db-manager:
+    image: adminer
+    ports:
+      - "8080:8080"
